@@ -1,0 +1,108 @@
+# Все ачивки сервера.
+# Названия и описания лежат в языковых файлах ресурспака:
+# resourcepack/assets/evadvancements/lang/{en_us,ru_ru,uk_ua,kk_kz}.json
+# trigger — тип условия, target — цель для счётчиков.
+# group — группа, в которую ачивка входит в меню «Достижения».
+# announce — ванильное объявление в чате, toast — ванильный тост.
+# Плагин не пишет своих сообщений и не проигрывает своих звуков.
+achievements:
+  void_fall:
+    group: 'death'
+    icon: 'minecraft:lava_bucket'
+    frame: 'task'
+    announce: true
+    toast: true
+    trigger: 'VOID_FALL'
+
+  far_coordinates:
+    group: 'world'
+    icon: 'minecraft:compass'
+    frame: 'task'
+    announce: true
+    toast: true
+    trigger: 'FAR_COORDINATES'
+
+  el_idiota:
+    group: 'death'
+    icon: 'minecraft:cauldron'
+    frame: 'task'
+    announce: true
+    toast: true
+    trigger: 'KETTLE_DEATH'
+
+  true_sotutelnik:
+    group: 'drink'
+    icon: 'minecraft:honey_bottle'
+    frame: 'goal'
+    announce: true
+    toast: true
+    trigger: 'BREWERY_MAX_DRUNKENESS'
+
+  anti_alcoholic:
+    group: 'drink'
+    icon: 'minecraft:milk_bucket'
+    frame: 'goal'
+    announce: true
+    toast: true
+    trigger: 'BREWERY_SOBER'
+
+  pink_life:
+    group: 'world'
+    icon: 'minecraft:pink_wool'
+    frame: 'task'
+    announce: true
+    toast: true
+    trigger: 'SHEAR_PINK_SHEEP'
+
+  vladivostok:
+    group: 'world'
+    icon: 'minecraft:map'
+    frame: 'goal'
+    announce: true
+    toast: true
+    trigger: 'REACH_CITY'
+
+  kenny:
+    group: 'death'
+    icon: 'minecraft:skeleton_skull'
+    frame: 'challenge'
+    target: 10
+    announce: true
+    toast: true
+    trigger: 'DEATH_COUNT'
+
+  eblan:
+    group: 'fun'
+    icon: 'minecraft:apple'
+    frame: 'challenge'
+    target: 100
+    announce: true
+    toast: true
+    trigger: 'EAT_APPLES_AT_NIGHT'
+
+  fanat:
+    group: 'fun'
+    icon: 'minecraft:clock'
+    frame: 'goal'
+    target: 168
+    announce: true
+    toast: true
+    trigger: 'PLAYTIME'
+
+  poka_time:
+    group: 'fun'
+    icon: 'minecraft:clock'
+    frame: 'challenge'
+    target: 1000
+    announce: true
+    toast: true
+    trigger: 'PLAYTIME'
+
+  drunk_builder:
+    group: 'drink'
+    icon: 'minecraft:bricks'
+    frame: 'challenge'
+    target: 100
+    announce: true
+    toast: true
+    trigger: 'BUILD_WHILE_DRUNK'

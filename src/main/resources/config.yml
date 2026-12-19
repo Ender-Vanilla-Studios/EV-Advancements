@@ -1,0 +1,56 @@
+# EV-Advancements — основной конфиг
+# Выдача полностью ванильная: тост, объявление в чате и звук — от Minecraft.
+# Своих сообщений и звуков плагин не шлёт.
+
+# Отдельная вкладка «EV» в меню «Достижения».
+# parent: none — вкладка не внутри ванильной «Minecraft».
+# Название и описание вкладки — в языковых файлах ресурспака (ключ ...achievements.root.*).
+tab:
+  parent: 'none'
+  icon: 'minecraft:nether_star'
+  frame: 'goal'
+  background: 'minecraft:textures/gui/advancements/backgrounds/stone.png'
+
+# Группы ачивок в меню «Достижения». Это видимые узлы-разделители между
+# корнем вкладки и ачивками: у корня не больше пяти детей, иначе иконки
+# в одной колонке наезжают друг на друга.
+groups:
+  death:
+    icon: 'minecraft:bone'
+    frame: 'goal'
+  drink:
+    icon: 'minecraft:honey_bottle'
+    frame: 'goal'
+  world:
+    icon: 'minecraft:compass'
+    frame: 'goal'
+  fun:
+    icon: 'minecraft:clock'
+    frame: 'goal'
+
+triggers:
+  far-coordinates:
+    threshold: 10000
+    axis: ANY
+  death-count:
+    target: 10
+  kettle:
+    materials:
+      - CAULDRON
+  city:
+    world: ''
+    x: 1450
+    z: 1450
+    radius: 100
+  eat-apples-at-night:
+    target: 100
+    night-start: 13000
+    night-end: 23000
+  build-while-drunk:
+    target: 100
+  brewery:
+    check-interval-ticks: 20
+    max-drunkeness: 100
+  playtime:
+    fan-hours: 168
+    poka-time-hours: 1000

@@ -1,0 +1,23 @@
+name: EV-Advancements
+version: '${version}'
+main: net.Mirik9724.EVAdvancements.EVAdvancements
+api-version: '1.20'
+authors: [ Mirik9724 ]
+website: https://ender-vanilla.cc
+description: Ачивки для сервера Ender Vanilla (ender-vanilla.cc)
+softdepend: [ Brewery ]
+commands:
+  evadvancements:
+    description: Список и сброс ачивок
+    aliases: [ adv, ачивки ]
+    usage: /evadvancements <list|reset|reload>
+permissions:
+  evadvancements.use:
+    description: Доступ к списку ачивок
+    default: true
+  evadvancements.reset:
+    description: Сброс своих ачивок
+    default: op
+  evadvancements.reload:
+    description: Перезагрузка конфигурации ачивок
+    default: op
