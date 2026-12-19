@@ -78,7 +78,7 @@ achievements:
     target: 100
     announce: true
     toast: true
-    trigger: 'EAT_APPLES_AT_NIGHT'
+    trigger: 'EAT_ENCHANTED_GOLDEN_APPLES'
 
   fanat:
     group: 'fun'

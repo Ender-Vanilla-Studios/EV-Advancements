@@ -174,6 +174,25 @@ class EVAdvancements : JavaPlugin() {
             changed = true
         }
 
+        // Город переехал: старые координаты 1450/1450 → Владисованна 1300/1400
+        if (cfg.getInt("triggers.city.x") == 1450) {
+            cfg.set("triggers.city.x", 1300)
+            changed = true
+        }
+        if (cfg.getInt("triggers.city.z") == 1450) {
+            cfg.set("triggers.city.z", 1400)
+            changed = true
+        }
+
+        // «Еблан» теперь считает зачарованные золотые яблоки, а не яблоки ночью
+        if (cfg.contains("triggers.eat-apples-at-night")) {
+            if (!cfg.contains("triggers.eat-golden-apples")) {
+                cfg.set("triggers.eat-golden-apples.target", cfg.getInt("triggers.eat-apples-at-night.target", 100))
+            }
+            cfg.set("triggers.eat-apples-at-night", null)
+            changed = true
+        }
+
         if (changed) {
             saveConfig()
             pluginLogger.info("Конфиг обновлён до формата 1.0: вкладка EV в отдельном блоке tab")

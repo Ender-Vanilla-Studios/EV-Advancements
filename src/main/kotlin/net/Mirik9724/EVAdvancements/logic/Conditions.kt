@@ -27,9 +27,17 @@ object Conditions {
     /** Часы наигранного времени из ванильной статистики PLAY_ONE_MINUTE (в тиках). */
     fun playtimeHours(ticks: Long): Long = ticks / 72_000L
 
-    /** Ночь на игровом времени мира (0..24000). */
-    fun isNight(worldTime: Long, nightStart: Int, nightEnd: Int): Boolean =
-        worldTime >= nightStart && worldTime < nightEnd
+    /** Зачарованное золотое яблоко — «Еблан» считает именно их. */
+    fun isEnchantedGoldenApple(material: String): Boolean =
+        material.equals("ENCHANTED_GOLDEN_APPLE", ignoreCase = true)
+
+    /**
+     * Блоки, в которых игрок стоял в момент смерти от лавы:
+     * блок, в котором стоит, и блок под ногами (котёл, в который налита лава).
+     * Блок над головой не считается — котёл сверху это не «умереть в котле».
+     */
+    fun kettleBlocksAtDeath(blockAtFeet: String, blockBelow: String): List<String> =
+        listOf(blockAtFeet, blockBelow)
 
     /** Смерть от лавы/огня, когда игрок находился в котле. */
     fun isKettleDeath(

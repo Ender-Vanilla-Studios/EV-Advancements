@@ -57,7 +57,7 @@ class ResourcesConsistencyTest {
         for ((id, raw) in achievements()) {
             val section = raw as Map<*, *>
             val trigger = section["trigger"] as String
-            if (listOf("DEATH_COUNT", "EAT_APPLES_AT_NIGHT", "BUILD_WHILE_DRUNK", "PLAYTIME").any { it == trigger }) {
+            if (listOf("DEATH_COUNT", "EAT_ENCHANTED_GOLDEN_APPLES", "BUILD_WHILE_DRUNK", "PLAYTIME").any { it == trigger }) {
                 val target = section["target"] as? Int ?: error("Нет target у " + id)
                 assertTrue(target > 0, "target должен быть больше нуля у " + id)
             }
@@ -79,7 +79,7 @@ class ResourcesConsistencyTest {
         section("triggers.death-count")
         section("triggers.kettle")
         section("triggers.city")
-        section("triggers.eat-apples-at-night")
+        section("triggers.eat-golden-apples")
         section("triggers.build-while-drunk")
         section("triggers.brewery")
         section("triggers.playtime")
@@ -137,6 +137,16 @@ class ResourcesConsistencyTest {
         for ((group, count) in counts) {
             assertTrue(count <= 5, "В группе " + group + " " + count + " ачивок — иконки наедут")
         }
+    }
+
+    @Test
+    fun `город это Владисованна на 1300 на 1400`() {
+        val config = load("src/main/resources/config.yml")
+        val triggers = config["triggers"] as Map<*, *>
+        val city = triggers["city"] as Map<*, *>
+        assertEquals(1300, city["x"])
+        assertEquals(1400, city["z"])
+        assertEquals(100, city["radius"])
     }
 
     @Test

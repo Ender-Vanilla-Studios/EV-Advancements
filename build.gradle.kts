@@ -44,16 +44,9 @@ java {
 // Языковые файлы ресурспака едут внутрь jar и распаковываются при старте плагина
 sourceSets["main"].resources.srcDir("resourcepack")
 
-/** Готовый ресурспак с переводами ачивок — его раздают игрокам. */
-val resourcePack by tasks.registering(Zip::class) {
-    archiveFileName.set("EV-Advancements-ResourcePack.zip")
-    destinationDirectory.set(layout.buildDirectory.dir("libs"))
-    from("resourcepack")
-}
-
 tasks {
     build {
-        dependsOn(shadowJar, resourcePack)
+        dependsOn(shadowJar)
     }
 
     processResources {

@@ -56,7 +56,7 @@ class AchievementManager(
         for (id in section.getKeys(false)) {
             val achievementSection = section.getConfigurationSection(id) ?: continue
             val triggerName = achievementSection.getString("trigger")
-            val trigger = triggerName?.let { name -> TriggerType.entries.firstOrNull { it.name.equals(name, true) } }
+            val trigger = triggerName?.let { name -> TriggerType.byName(name) }
             if (trigger == null) {
                 logger.warn("Неизвестный trigger '" + triggerName + "' у ачивки '" + id + "' — пропускаю")
                 continue
@@ -259,7 +259,7 @@ class AchievementManager(
             val satisfied = when (achievement.trigger) {
                 TriggerType.PLAYTIME -> hours >= achievement.target.toLong()
                 TriggerType.DEATH_COUNT -> deaths >= achievement.target
-                TriggerType.EAT_APPLES_AT_NIGHT -> plugin.storage.counter(player.uniqueId, "apples_night") >= achievement.target
+                TriggerType.EAT_ENCHANTED_GOLDEN_APPLES -> plugin.storage.counter(player.uniqueId, "golden_apples") >= achievement.target
                 TriggerType.BUILD_WHILE_DRUNK -> plugin.storage.counter(player.uniqueId, "drunk_blocks") >= achievement.target
                 else -> false
             }
@@ -283,8 +283,8 @@ class AchievementManager(
         val worldName = plugin.config.getString("triggers.city.world", "") ?: ""
         val worldMatches = worldName.isBlank() || location.world?.name.equals(worldName, true)
         if (worldMatches) {
-            val centerX = plugin.config.getDouble("triggers.city.x", 1450.0)
-            val centerZ = plugin.config.getDouble("triggers.city.z", 1450.0)
+            val centerX = plugin.config.getDouble("triggers.city.x", 1300.0)
+            val centerZ = plugin.config.getDouble("triggers.city.z", 1400.0)
             val radius = plugin.config.getDouble("triggers.city.radius", 100.0)
             if (Conditions.isInCity(location.x, location.z, centerX, centerZ, radius)) {
                 award(player, AchievementIds.VLADIVOSTOK)
@@ -315,7 +315,7 @@ class AchievementManager(
         val uuid = player.uniqueId
         return when (achievement.trigger) {
             TriggerType.DEATH_COUNT -> deathCount(player).toString() + "/" + achievement.target
-            TriggerType.EAT_APPLES_AT_NIGHT -> plugin.storage.counter(uuid, "apples_night").toString() + "/" + achievement.target
+            TriggerType.EAT_ENCHANTED_GOLDEN_APPLES -> plugin.storage.counter(uuid, "golden_apples").toString() + "/" + achievement.target
             TriggerType.BUILD_WHILE_DRUNK -> plugin.storage.counter(uuid, "drunk_blocks").toString() + "/" + achievement.target
             TriggerType.PLAYTIME -> playtimeHours(player).toString() + "ч/" + achievement.target + "ч"
             else -> null
@@ -324,7 +324,7 @@ class AchievementManager(
 
     private fun defaultTarget(trigger: TriggerType): Int = when (trigger) {
         TriggerType.DEATH_COUNT -> plugin.config.getInt("triggers.death-count.target", 10)
-        TriggerType.EAT_APPLES_AT_NIGHT -> plugin.config.getInt("triggers.eat-apples-at-night.target", 100)
+        TriggerType.EAT_ENCHANTED_GOLDEN_APPLES -> plugin.config.getInt("triggers.eat-golden-apples.target", 100)
         TriggerType.BUILD_WHILE_DRUNK -> plugin.config.getInt("triggers.build-while-drunk.target", 100)
         TriggerType.PLAYTIME -> plugin.config.getInt("triggers.playtime.fan-hours", 168)
         else -> 1

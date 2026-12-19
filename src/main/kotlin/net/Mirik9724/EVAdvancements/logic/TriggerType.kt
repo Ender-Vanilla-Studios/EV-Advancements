@@ -22,18 +22,30 @@ enum class TriggerType {
     /** Стрижка розовой овцы. */
     SHEAR_PINK_SHEEP,
 
-    /** Попадание в город (Владисовнна). */
+    /** Попадание в город (Владисованна). */
     REACH_CITY,
 
     /** Счётчик смертей. */
     DEATH_COUNT,
 
-    /** Яблоки, съеденные ночью. */
-    EAT_APPLES_AT_NIGHT,
+    /** Зачарованные золотые яблоки, съеденные игроком. */
+    EAT_ENCHANTED_GOLDEN_APPLES,
 
     /** Наигранное время (в часах). */
     PLAYTIME,
 
     /** Поставленные блоки в состоянии опьянения. */
-    BUILD_WHILE_DRUNK
+    BUILD_WHILE_DRUNK;
+
+    companion object {
+        /** Старое имя триггера из версии 0.1 — чтобы старый конфиг продолжал работать. */
+        private val LEGACY_ALIASES: Map<String, TriggerType> = mapOf(
+            "EAT_APPLES_AT_NIGHT" to EAT_ENCHANTED_GOLDEN_APPLES
+        )
+
+        fun byName(name: String): TriggerType? {
+            val upper = name.trim().uppercase()
+            return entries.firstOrNull { it.name == upper } ?: LEGACY_ALIASES[upper]
+        }
+    }
 }

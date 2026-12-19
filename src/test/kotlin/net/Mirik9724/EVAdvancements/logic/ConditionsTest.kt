@@ -25,11 +25,11 @@ class ConditionsTest {
     }
 
     @Test
-    fun `город это 1450 плюс минус 100`() {
-        assertTrue(Conditions.isInCity(1450.0, 1450.0, 1450.0, 1450.0, 100.0))
-        assertTrue(Conditions.isInCity(1350.0, 1550.0, 1450.0, 1450.0, 100.0))
-        assertFalse(Conditions.isInCity(1349.0, 1450.0, 1450.0, 1450.0, 100.0))
-        assertFalse(Conditions.isInCity(1450.0, 1551.0, 1450.0, 1450.0, 100.0))
+    fun `город это 1300 на 1400 плюс минус 100`() {
+        assertTrue(Conditions.isInCity(1300.0, 1400.0, 1300.0, 1400.0, 100.0))
+        assertTrue(Conditions.isInCity(1200.0, 1500.0, 1300.0, 1400.0, 100.0))
+        assertFalse(Conditions.isInCity(1199.0, 1400.0, 1300.0, 1400.0, 100.0))
+        assertFalse(Conditions.isInCity(1300.0, 1501.0, 1300.0, 1400.0, 100.0))
     }
 
     @Test
@@ -42,12 +42,16 @@ class ConditionsTest {
     }
 
     @Test
-    fun `ночь определяется по времени мира`() {
-        assertTrue(Conditions.isNight(13000L, 13000, 23000))
-        assertTrue(Conditions.isNight(20000L, 13000, 23000))
-        assertFalse(Conditions.isNight(12999L, 13000, 23000))
-        assertFalse(Conditions.isNight(23000L, 13000, 23000))
-        assertFalse(Conditions.isNight(0L, 13000, 23000))
+    fun `Еблан считает только зачарованные золотые яблоки`() {
+        assertTrue(Conditions.isEnchantedGoldenApple("ENCHANTED_GOLDEN_APPLE"))
+        assertFalse(Conditions.isEnchantedGoldenApple("GOLDEN_APPLE"))
+        assertFalse(Conditions.isEnchantedGoldenApple("APPLE"))
+    }
+
+    @Test
+    fun `котёл считается под ногами а не над головой`() {
+        assertEquals(listOf("AIR", "CAULDRON"), Conditions.kettleBlocksAtDeath("AIR", "CAULDRON"))
+        assertEquals(listOf("CAULDRON", "STONE"), Conditions.kettleBlocksAtDeath("CAULDRON", "STONE"))
     }
 
     @Test

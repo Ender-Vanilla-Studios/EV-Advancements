@@ -6,7 +6,6 @@ import net.Mirik9724.EVAdvancements.logic.Conditions
 import net.Mirik9724.EVAdvancements.logic.CoordinateAxis
 import org.bukkit.DyeColor
 import org.bukkit.Location
-import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.entity.Sheep
 import org.bukkit.event.EventHandler
@@ -48,10 +47,9 @@ class PlayerListener(private val plugin: EVAdvancements) : Listener {
 
         // El idiota — смерть от лавы в котле
         val kettleMaterials = plugin.config.getStringList("triggers.kettle.materials").ifEmpty { listOf("CAULDRON") }.toSet()
-        val blocks = listOf(
+        val blocks = Conditions.kettleBlocksAtDeath(
             player.location.block.type.name,
-            player.location.block.getRelative(org.bukkit.block.BlockFace.DOWN).type.name,
-            player.location.clone().add(0.0, 1.0, 0.0).block.type.name
+            player.location.block.getRelative(org.bukkit.block.BlockFace.DOWN).type.name
         )
         if (Conditions.isKettleDeath(cause?.name, blocks, kettleMaterials)) {
             manager.award(player, AchievementIds.EL_IDIOTA)
@@ -87,15 +85,13 @@ class PlayerListener(private val plugin: EVAdvancements) : Listener {
 
     @EventHandler
     fun onConsume(event: PlayerItemConsumeEvent) {
-        if (event.item.type != Material.APPLE) return
+        // «Еблан» — это зачарованные золотые яблоки, а не обычные яблоки ночью
+        if (!Conditions.isEnchantedGoldenApple(event.item.type.name)) return
         val player = event.player
-        val nightStart = plugin.config.getInt("triggers.eat-apples-at-night.night-start", 13000)
-        val nightEnd = plugin.config.getInt("triggers.eat-apples-at-night.night-end", 23000)
-        if (!Conditions.isNight(player.world.time, nightStart, nightEnd)) return
 
         val manager = plugin.achievements
-        val count = plugin.storage.incrementCounter(player.uniqueId, "apples_night")
-        val target = manager.byId(AchievementIds.EBLAN)?.target ?: plugin.config.getInt("triggers.eat-apples-at-night.target", 100)
+        val count = plugin.storage.incrementCounter(player.uniqueId, "golden_apples")
+        val target = manager.byId(AchievementIds.EBLAN)?.target ?: plugin.config.getInt("triggers.eat-golden-apples.target", 100)
         if (count >= target) {
             manager.award(player, AchievementIds.EBLAN)
         }

@@ -73,6 +73,31 @@ class LangFilesTest {
     }
 
     @Test
+    fun `Еблан это зачарованные золотые яблоки во всех локалях`() {
+        val lang = LangFiles(langDir)
+        val expected = mapOf(
+            "en_us" to "Eat 100 enchanted golden apples",
+            "ru_ru" to "Съешь 100 зачарованных золотых яблок",
+            "uk_ua" to "З'їж 100 зачарованих золотих яблук",
+            "kk_kz" to "100 сиқырланған алтын алма же"
+        )
+        for (locale in LangFiles.LOCALES) {
+            assertEquals(
+                expected.getValue(locale),
+                lang.description("eblan", locale),
+                "Описание Еблана в локали " + locale
+            )
+        }
+    }
+
+    @Test
+    fun `город называется Владисованна`() {
+        val lang = LangFiles(langDir)
+        assertEquals("Очутись во Владисованне", lang.description("vladivostok", "ru_ru"))
+        assertEquals("Reach Vladisovanna", lang.description("vladivostok", "en_us"))
+    }
+
+    @Test
     fun `локаль игрока нормализуется и падает на русский затем английский`() {
         assertEquals("ru_ru", LangFiles.normalize("ru_RU"))
         assertEquals("uk_ua", LangFiles.normalize("uk-UA"))

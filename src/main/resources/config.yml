@@ -39,13 +39,12 @@ triggers:
       - CAULDRON
   city:
     world: ''
-    x: 1450
-    z: 1450
+    x: 1300
+    z: 1400
     radius: 100
-  eat-apples-at-night:
+  # Еблан: зачарованные золотые яблоки
+  eat-golden-apples:
     target: 100
-    night-start: 13000
-    night-end: 23000
   build-while-drunk:
     target: 100
   brewery:
